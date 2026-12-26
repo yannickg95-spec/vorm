@@ -11,7 +11,7 @@ const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.crea
 async function open({ code, data }) {
   const url = (src) => URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
   let app = code['app.js'];
-  for (const f of ['charts.js', 'race.js']) app = app.replace(`'./${f}'`, `'${url(code[f])}'`);
+  for (const f of Object.keys(code)) if (f !== 'app.js') app = app.replace(`'./${f}'`, `'${url(code[f])}'`);
   const { start } = await import(url(app));
   start(data, { lock: async () => { await forget(); location.reload(); } });
 }

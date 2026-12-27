@@ -39,6 +39,7 @@ button { cursor: pointer; }
 .bar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); }
 .bar-in { max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 24px; }
 .mac .bar-in { padding: 8px 24px 8px 96px; max-width: none; }
+html.pad { -webkit-touch-callout: none; } .pad .bar { padding-top: env(safe-area-inset-top); } .pad .logo { margin-left: max(0px, var(--corner, 0px) + 10px - 24px); }
 .logo { font: 700 22px/1 var(--num); letter-spacing: -.01em; }
 .nav { display: flex; gap: 2px; }
 .nav a { padding: 7px 13px; border-radius: 9px; color: var(--ink2); text-decoration: none; font-weight: 550; white-space: nowrap; }
@@ -61,6 +62,7 @@ button { cursor: pointer; }
 .card > .sub { margin-bottom: 12px; }
 .as-table { margin-left: auto; flex: none; border: 0; background: none; color: var(--ink2); font-size: 13px; padding: 2px 4px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
 .as-table:hover { color: var(--ink); }
+@media (pointer: coarse) { .as-table { padding: 11px 6px; margin: -9px -6px -9px auto; } }
 .page-h { padding: 26px 0 4px; }
 .page-h h1 { font: 700 34px/1.1 var(--num); letter-spacing: -.015em; text-wrap: balance; }
 .page-h p { color: var(--ink2); margin-top: 6px; max-width: 70ch; font-size: 16px; text-wrap: pretty; }
@@ -151,7 +153,7 @@ details.how summary { cursor: pointer; font-weight: 600; } details.how li { padd
 .tabbar { display: none; }
 @media (max-width: 1020px) { .c8, .c7, .c5, .c4 { grid-column: span 12; } .c3 { grid-column: span 6; } .sync .when { display: none; } .nav a { padding: 7px 10px; } .tour-btn { padding: 7px; } .tour-btn svg { display: block; } .tour-btn span { display: none; } }
 @media (max-width: 760px) {
-  body { font-size: 16px; padding-bottom: calc(66px + env(safe-area-inset-bottom)); } .wrap { padding: 0 14px 28px; } .bar-in { padding: 10px 16px; } .nav { display: none; }
+  body { font-size: 16px; padding-bottom: calc(66px + env(safe-area-inset-bottom)); } .wrap { padding: 0 14px 28px; } .bar-in { padding: 10px 16px; } .pad .logo { margin-left: max(0px, var(--corner, 0px) + 10px - 16px); } .nav { display: none; }
   .tabbar { display: grid; grid-template-columns: repeat(6, 1fr); position: fixed; inset: auto 0 0; z-index: 20; background: color-mix(in srgb, var(--card) 94%, transparent); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); } .tabbar a { text-align: center; color: var(--ink2); text-decoration: none; font-size: 11.5px; font-weight: 550; padding: 4px 0; } .tabbar svg { display: block; margin: 0 auto 2px; width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } .tabbar [aria-current] { color: var(--ink); font-weight: 700; }
   .sync .when { display: inline; } .legs div { padding: 0 5px; font-size: 12px; } .legs .tr { padding: 0; }
   .grid { gap: 12px; margin-top: 12px; } .c6, .c3 { grid-column: span 12; } .card { padding: 16px; } .hero-top { grid-template-columns: 1fr; padding: 22px 20px 0; gap: 20px; } .hero-cap { padding: 20px 20px 0; } .hero dl { justify-content: start; gap: 8px 22px; } .hero dd { font-size: 27px; } .page-h h1 { font-size: 29px; } .days { gap: 5px; } .day .slot { height: 100px; padding: 4px; }

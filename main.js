@@ -1,4 +1,4 @@
-// Startpunt van Vorm. In de Mac-app en lokaal laden we data en schermen direct.
+// Startpunt van Vorm. In de apps en lokaal laden we data en schermen direct.
 // Op het web staan ze samen versleuteld in één bestand; hier staat alleen het slot.
 import { fetchBox, remembered, unlock, forget } from './gate.js';
 
@@ -51,7 +51,9 @@ function firstRun() {
 
 const ready = () => window.webkit?.messageHandlers?.vorm?.postMessage({ type: 'ready' });
 try {
-  if (inApp) document.documentElement.classList.add('mac');
+  const pad = inApp && location.host === 'ipad';
+  if (inApp) document.documentElement.classList.add(pad ? 'pad' : 'mac');
+  if (pad) document.querySelector('meta[name=viewport]').content += ', maximum-scale=1, user-scalable=no'; // Dubbel tikken zoomt niet in, net als in andere apps.
   if (local) {
     const r = await fetch('data.json', { cache: 'no-store' }).catch(() => null);
     if (r?.ok) (await import('./app.js')).start(await r.json()); else firstRun();
